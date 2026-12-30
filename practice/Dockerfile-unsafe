@@ -1,0 +1,17 @@
+
+FROM python:3.8
+
+ARG VERSION=dev
+
+ENV VERSION=${VERSION}
+
+WORKDIR /app
+
+COPY app/app.py .
+
+USER root
+
+EXPOSE 8000
+
+CMD ["python", "app.py"]
+

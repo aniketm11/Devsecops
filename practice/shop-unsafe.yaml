@@ -1,0 +1,33 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: secure-shop
+  namespace: shop
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: secure-shop
+
+  template:
+    metadata:
+      labels:
+        app: secure-shop
+
+    spec:
+      containers:
+        - name: secure-shop
+
+          image: IMAGE_FROM_JENKINS
+
+          securityContext:
+            privileged: true
+            runAsUser: 0
+
+          ports:
+            - containerPort: 8000
+
